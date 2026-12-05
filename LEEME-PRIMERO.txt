@@ -1,0 +1,32 @@
+TEJADOS Y CUBIERTAS TORRES - GUÍA RÁPIDA (unos 25 minutos)
+No hay que instalar ni compilar nada: Vercel publica estos archivos tal cual.
+
+SUPABASE (https://supabase.com)
+ 1. New project -> ponle nombre y contraseña -> espera 2 minutos.
+ 2. SQL Editor -> New query -> pega TODO supabase/schema.sql -> Run.
+ 3. Authentication -> Users -> Add user -> tu correo + contraseña fuerte + "Auto Confirm User".
+ 4. SQL Editor -> pega supabase/2-crear-administrador.sql (con TU correo) -> Run.
+ 5. Project Settings -> API -> copia "Project URL" y la clave "anon public".
+
+EN ESTA CARPETA
+ 6. Abre assets/js/config.js y pega esos dos datos (entre las comillas).
+
+VERCEL (https://vercel.com)
+ 7. Sube esta carpeta a un repositorio de GitHub (index.html en la raíz)
+    y en Vercel: Add New -> Project -> elige el repositorio.
+    Framework Preset: Other. Build Command y Output Directory: VACÍOS. Deploy.
+
+ROBOT ANTI-PAUSA (para que Supabase no pause tu base de datos)
+ 8. Vercel -> Settings -> Environment Variables: SUPABASE_URL, SUPABASE_ANON_KEY y
+    CRON_SECRET (una cadena larga cualquiera). Después: Deployments -> Redeploy.
+    (Opcional, respaldo) GitHub -> Settings -> Secrets and variables -> Actions:
+    crea SUPABASE_URL y SUPABASE_ANON_KEY.
+
+AJUSTES FINALES
+ 9. Supabase -> Authentication -> URL Configuration:
+    Site URL = tu dirección de Vercel (o tu dominio)
+    Redirect URLs = https://TU-DIRECCION/admin/
+10. Authentication -> Providers -> Email: desactiva "Allow new users to sign up".
+11. Entra en https://TU-DIRECCION/admin con tu correo y contraseña. Listo.
+
+Detalles, comprobaciones y preguntas frecuentes: README.md
