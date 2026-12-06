@@ -17,9 +17,24 @@ addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="
 
 /* ---------- acceso ---------- */
 function shell(inner){root.innerHTML=`<div class=ad style="align-items:center;justify-content:center;padding:24px"><div class=card style="max-width:420px;width:100%;border-top:5px solid var(--rd)"><img src="/assets/img/logo.png" alt="" style="height:90px;display:block;margin:0 auto 10px">${inner}</div></div>`}
-function login(msg){shell(`<h2 style="text-align:center">Panel de administración</h2><form id=lf style="display:grid;gap:10px"><label>Correo<input type=email name=e required autocomplete=username></label><label>Contraseña<input type=password name=p required autocomplete=current-password></label><button class=btn>Entrar</button></form><p id=lm class=rmsg style="color:#ff6b6b">${E(msg||"")}</p><p><a href="#" id=fp style="color:#9a948c">He olvidado mi contraseña</a> · <a href="/" style="color:#9a948c">← Volver a la web</a></p>`);
-$("#lf").onsubmit=async ev=>{ev.preventDefault();const f=ev.target,b=f.querySelector("button");b.disabled=true;$("#lm").textContent="";const {error}=await sb.auth.signInWithPassword({email:f.e.value.trim(),password:f.p.value});b.disabled=false;if(error)$("#lm").textContent="Correo o contraseña incorrectos.";else enter()};
-$("#fp").onclick=async e=>{e.preventDefault();const v=$("#lf").e.value.trim();if(!v){$("#lm").textContent="Escribe tu correo arriba y vuelve a pulsar.";return}await sb.auth.resetPasswordForEmail(v,{redirectTo:location.origin+"/admin/"});$("#lm").style.color="#43d17a";$("#lm").textContent="Si el correo existe, recibirás un enlace para crear una contraseña nueva."}}
+function login(msg){
+  shell(`<h2 style="text-align:center">Panel de administración</h2>
+  <form id=lf style="display:grid;gap:10px">
+    <label>Correo<input type=email name=e required autocomplete="username"></label>
+    <label>Contraseña
+      <div style="position:relative;display:flex;align-items:center">
+        <input type=password name=p required autocomplete="new-password" style="width:100%;padding-right:40px">
+        <button type="button" id="togglePass" style="position:absolute;right:10px;background:none;border:none;cursor:pointer;font-size:18px;padding:0;color:#666;outline:none">👁️</button>
+      </div>
+    </label>
+    <button class=btn>Entrar</button>
+  </form>
+  <p id=lm class=rmsg style="color:#ff6b6b">${E(msg||"")}</p>
+  <p><a href="#" id=fp style="color:#9a948c">He olvidado mi contraseña</a> · <a href="/" style="color:#9a948c">← Volver a la web</a></p>`);
+  setTimeout(()=>{const tp=document.getElementById("togglePass");if(tp){tp.onclick=()=>{const inp=document.querySelector('input[name="p"]');if(inp){inp.type=inp.type==="password"?"text":"password";tp.textContent=inp.type==="password"?"👁️":"🙈"}}}},50);
+  $("#lf").onsubmit=async ev=>{ev.preventDefault();const f=ev.target,b=f.querySelector("button"),btnPass=document.getElementById("togglePass");b.disabled=true;if(btnPass)btnPass.disabled=true;$("#lm").textContent="";const {error}=await sb.auth.signInWithPassword({email:f.e.value.trim(),password:f.p.value});b.disabled=false;if(btnPass)btnPass.disabled=false;if(error)$("#lm").textContent="Correo o contraseña incorrectos.";else enter()};
+  $("#fp").onclick=async e=>{e.preventDefault();const v=$("#lf").e.value.trim();if(!v){$("#lm").textContent="Escribe tu correo arriba y vuelve a pulsar.";return}await sb.auth.resetPasswordForEmail(v,{redirectTo:location.origin+"/admin/"});$("#lm").style.color="#43d17a";$("#lm").textContent="Si el correo existe, recibirás un enlace para crear una contraseña nueva."}
+}
 function recovery(){shell(`<h2 style="text-align:center">Nueva contraseña</h2><form id=rf style="display:grid;gap:10px"><label>Nueva contraseña (mínimo 8)<input type=password name=p minlength=8 required autocomplete=new-password></label><button class=btn>Guardar</button></form><p id=lm style="color:#ff6b6b"></p>`);
 $("#rf").onsubmit=async ev=>{ev.preventDefault();const {error}=await sb.auth.updateUser({password:ev.target.p.value});if(error)$("#lm").textContent="No se pudo cambiar: "+error.message;else{history.replaceState(null,"",location.pathname);enter()}}}
 async function enter(){const {data:ok}=await sb.rpc("is_admin");if(!ok){await sb.auth.signOut();return login("Esta cuenta no tiene permisos de administración.")}
@@ -58,6 +73,30 @@ else if(sec=="seg")seg(e);
 else{e.append(form(C[sec]));if(sec=="contacto"||sec=="ajustes"){const r=mk("button","btn x","Restaurar valores originales de TODA la web");r.style.marginTop="26px";r.onclick=()=>{if(confirm("Se perderán tus textos y fotos actuales. ¿Continuar?")){C=clone(DEF);mark();panel()}};e.append(r)}}}
 
 /* ---------- seguridad ---------- */
-async function seg(e){const {data}=await sb.auth.getUser();e.innerHTML=`<div class=card><h3>Tu cuenta</h3><p>Sesión iniciada como <b>${E(data.user.email)}</b>.</p><form id=pf style="display:grid;gap:8px;max-width:360px"><label>Nueva contraseña (mínimo 8 caracteres)<input type=password name=p minlength=8 required autocomplete=new-password></label><button class=btn>Cambiar contraseña</button></form><p id=pm></p></div><div class=card><h3>Cómo se protege la web</h3><p>Solo las cuentas dadas de alta como administrador pueden cambiar contenido y fotos (reglas RLS de Supabase). Los visitantes solo pueden leer la web.</p><p>Acceso al panel: escudo oculto al final de la web (5 clics o toques) o la dirección <b>/admin</b>.</p></div>`;
-$("#pf").onsubmit=async ev=>{ev.preventDefault();const {error}=await sb.auth.updateUser({password:ev.target.p.value});$("#pm").style.color=error?"#ff6b6b":"#43d17a";$("#pm").textContent=error?"No se pudo cambiar: "+error.message:"✓ Contraseña cambiada";if(!error)ev.target.reset()}}
+async function seg(e){
+  const {data}=await sb.auth.getUser();
+  e.innerHTML=`<div class=card>
+    <h3>Tu cuenta</h3>
+    <p>Sesión iniciada como <b>${E(data.user.email)}</b>.</p>
+    <form id=pf style="display:grid;gap:8px;max-width:360px">
+      <label>Nueva contraseña (mínimo 8 caracteres)
+        <div style="position:relative;display:flex;align-items:center">
+          <input type=password name=p minlength=8 required autocomplete="new-password" style="width:100%;padding-right:40px">
+          <button type="button" id="togglePass2" style="position:absolute;right:10px;background:none;border:none;cursor:pointer;font-size:18px;padding:0;color:#666;outline:none">👁️</button>
+        </div>
+      </label>
+      <button class=btn>Cambiar contraseña</button>
+    </form>
+    <p id=pm></p>
+  </div>
+  <div class=card>
+    <h3>Cómo se protege la web</h3>
+    <p>Solo las cuentas dadas de alta como administrador pueden cambiar contenido y fotos (reglas RLS de Supabase). Los visitantes solo pueden leer la web.</p>
+    <p>Acceso al panel: escudo oculto al final de la web (5 clics o toques) o la dirección <b>/admin</b>.</p>
+  </div>`;
+  
+  setTimeout(()=>{const tp2=document.getElementById("togglePass2");if(tp2){tp2.onclick=()=>{const inp=document.querySelector('#pf input[name="p"]');if(inp){inp.type=inp.type==="password"?"text":"password";tp2.textContent=inp.type==="password"?"👁️":"🙈"}}}},50);
+
+  $("#pf").onsubmit=async ev=>{ev.preventDefault();const {error}=await sb.auth.updateUser({password:ev.target.p.value});$("#pm").style.color=error?"#ff6b6b":"#43d17a";$("#pm").textContent=error?"No se pudo cambiar: "+error.message:"✓ Contraseña cambiada";if(!error)ev.target.reset()}
+}
 })();
