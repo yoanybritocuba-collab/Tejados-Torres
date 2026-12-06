@@ -8,6 +8,6 @@
    NUNCA pegues aquí la clave "service_role".
    ============================================================ */
 window.TT_CONFIG = {
-  SUPABASE_URL: "https://TU-PROYECTO.supabase.co",
-  SUPABASE_ANON_KEY: "TU_CLAVE_ANON_PUBLICA"
+  SUPABASE_URL: "https://strxwvqcigfnpleqexbq.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_5uNuuwS-noXFTkgEBpx-aQ_IQOwFYWd"
 };
