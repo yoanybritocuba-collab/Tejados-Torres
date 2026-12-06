@@ -5,7 +5,6 @@ const $=s=>document.querySelector(s),E=s=>String(s??"").replace(/[&<>"']/g,c=>({
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const mg=(a,b)=>{for(const k in b){a[k]=b[k]&&typeof b[k]=="object"&&!Array.isArray(b[k])&&a[k]&&typeof a[k]=="object"&&!Array.isArray(a[k])?mg(a[k],b[k]):b[k]}return a};
-const fdate=d=>new Date(d).toLocaleDateString("es-ES",{day:"2-digit",month:"2-digit",year:"numeric"});
 let sb,C,sec="dash",dirty=false,sbo=innerWidth>860;
 
 if(!window.supabase||!CFG.SUPABASE_URL||/TU-PROYECTO/.test(CFG.SUPABASE_URL)){
@@ -58,8 +57,16 @@ else if(typeof v=="string"&&SEL[k]){const s=mk("select");SEL[k].forEach(x=>{cons
 else if(typeof v=="string"){const i=mk(TA.includes(k)?"textarea":"input");if(k=="acento")i.type="color";if(k=="segundos"){i.type="number";i.min=2;i.max=60}i.value=v;i.oninput=()=>{o[k]=i.value;mark()};l.append(i);f.append(l)}
 else if(Array.isArray(v)){const h=mk("h3",0,L[k]||k);h.style.margin="22px 0 8px";f.append(h);v.forEach((it,ix)=>{const c=mk("div","card");c.append(form(it));const d=mk("button","btn x","Eliminar");d.type="button";d.style.marginTop="12px";d.onclick=()=>{if(!confirm("¿Eliminar este elemento?"))return;v.splice(ix,1);mark();panel()};c.append(d);f.append(c)});const a=mk("button","btn","+ Añadir");a.type="button";a.onclick=()=>{const n=clone(v[v.length-1]||{texto:""});for(const q in n)if(!IM(q))n[q]="";v.push(n);mark();panel()};f.append(a)}
 else if(v&&typeof v=="object"){f.append(form(v))}}return f}
-async function save(){const st=$("#sv");st.style.color="#9a948c";st.textContent="Guardando…";const {error}=await sb.from("site_content").upsert({id:"main",data:C,updated_at:new Date().toISOString()});
-if(error){st.style.color="#ff6b6b";st.textContent="Error al guardar: "+error.message}else{dirty=false;st.style.color="#43d17a";st.textContent="✓ Guardado y publicado"}}
+
+async function save(){
+  const st=$("#sv"); st.style.color="#9a948c"; st.textContent="Guardando…";
+  const {error}=await sb.from("site_content").upsert({id:"main",data:C,updated_at:new Date().toISOString()});
+  if(error){
+    st.style.color="#ff6b6b"; st.textContent="Error al guardar: "+error.message;
+  }else{
+    dirty=false; st.style.color="#43d17a"; st.textContent="✓ Guardado y publicado";
+  }
+}
 
 /* ---------- panel ---------- */
 function panel(){const m=S.find(x=>x[0]==sec)||S[0];
