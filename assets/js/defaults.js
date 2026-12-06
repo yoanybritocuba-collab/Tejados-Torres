@@ -6,13 +6,14 @@ window.TT_DEFAULTS = {
   "marca2": "TORRES",
   "tel": "638489917",
   "telTxt": "638 489 917",
-  "email": "info@tejadostorres.es",
+  "email": "",
   "zona": "Trabajamos en toda la provincia",
   "horario": "Lunes a sábado, 8:00–19:00 · Urgencias por WhatsApp",
-  "direccion": "Calle Mayor 25, 08000 (dirección de ejemplo)",
+  "direccion": "",
   "titulo": "Pide tu presupuesto",
   "sub": "Llámanos, escríbenos por WhatsApp o déjanos tus datos. Te respondemos rápido y sin compromiso.",
-  "boton": "Contacto"
+  "boton": "Contacto",
+  "horario_google": "Mo-Sa 08:00-19:00"
  },
  "hero": {
   "titulo": "Reparamos y cuidamos tu",
@@ -41,25 +42,32 @@ window.TT_DEFAULTS = {
  },
  "servicios": {
   "titulo": "Todo para tu cubierta",
-  "sub": "Soluciones completas, con materiales de calidad y un equipo especializado.",
+  "sub": "Soluciones completas para tu cubierta, con materiales de calidad y un equipo especializado en {provincia}.",
   "items": [
    {
     "titulo": "Limpieza de tejados",
-    "texto": "Eliminamos musgo, líquenes y suciedad a presión para alargar la vida de tu cubierta."
+    "texto": "Eliminamos musgo, líquenes, hojas y suciedad acumulada con limpieza a presión. Una cubierta limpia drena mejor, evita filtraciones y alarga la vida de tus tejas."
    },
    {
     "titulo": "Reparación de tejados",
-    "texto": "Sustituimos tejas rotas, remates y canalones antes de que el daño crezca."
+    "texto": "Sustituimos tejas rotas o desplazadas y reparamos cumbreras, remates, canalones y puntos débiles. Actuar a tiempo evita que un pequeño daño acabe en una gotera o en una obra mayor."
    },
    {
     "titulo": "Eliminación de goteras",
-    "texto": "Encontramos el origen real de la filtración y la solucionamos de forma duradera."
+    "texto": "Localizamos el origen real de la filtración, que muchas veces no está donde aparece la mancha, y la solucionamos de forma duradera con impermeabilización y sellados profesionales."
    },
    {
     "titulo": "Tejados nuevos",
-    "texto": "Estructura, aislamiento, impermeabilización y teja nueva con acabado profesional."
+    "texto": "Construimos y renovamos cubiertas completas: estructura, aislamiento, impermeabilización y colocación de teja nueva, con un acabado cuidado y garantía por escrito."
    }
   ]
+ },
+ "sobre": {
+  "titulo": "Especialistas en tejados y cubiertas en {provincia}",
+  "sub": "Un equipo profesional para que tu tejado esté siempre en perfecto estado.",
+  "texto": "En Tejados y Cubiertas Torres nos dedicamos a la limpieza, reparación y construcción de tejados y cubiertas. Resolvemos goteras, sustituimos tejas rotas, impermeabilizamos y colocamos cubiertas nuevas, siempre con materiales de calidad y un acabado profesional.",
+  "texto2": "Trabajamos en {provincia}. Antes de empezar visitamos tu tejado, te explicamos el problema con claridad y te damos un presupuesto sin compromiso. Llámanos o escríbenos por WhatsApp y te atendemos lo antes posible.",
+  "zonas": ""
  },
  "metodo": {
   "titulo": "Nuestro método",
@@ -146,20 +154,36 @@ window.TT_DEFAULTS = {
   "titulo": "Preguntas frecuentes",
   "items": [
    {
+    "titulo": "¿Cuánto cuesta reparar un tejado en {provincia}?",
+    "texto": "Depende de los metros, del tipo de teja y del daño. Por eso visitamos tu tejado y te damos un presupuesto cerrado, claro y sin compromiso."
+   },
+   {
     "titulo": "¿El presupuesto tiene coste?",
     "texto": "No. La visita y el presupuesto son gratuitos y sin compromiso."
    },
    {
+    "titulo": "¿Cómo sé si mi tejado tiene goteras o necesita reparación?",
+    "texto": "Manchas de humedad en techos, tejas rotas o movidas, musgo abundante, canalones obstruidos o filtraciones cuando llueve son señales de que conviene revisarlo cuanto antes."
+   },
+   {
+    "titulo": "¿Qué diferencia hay entre limpiar, reparar y cambiar el tejado?",
+    "texto": "Limpiar elimina el musgo y la suciedad; reparar sustituye piezas dañadas y sella filtraciones; cambiar el tejado es lo recomendable cuando la cubierta está muy deteriorada. Te aconsejamos la opción más adecuada para tu caso."
+   },
+   {
     "titulo": "¿Cuánto tarda una reparación?",
-    "texto": "Depende del daño; la mayoría de reparaciones se resuelven en uno o dos días."
+    "texto": "Depende del daño. Tras ver tu tejado te indicamos el plazo estimado junto con el presupuesto."
    },
    {
     "titulo": "¿Trabajáis en toda la provincia?",
-    "texto": "Sí, nos desplazamos a cualquier municipio de la provincia."
+    "texto": "Sí, nos desplazamos a cualquier municipio de {provincia}."
    },
    {
     "titulo": "¿Dais garantía?",
     "texto": "Sí, todos los trabajos incluyen garantía por escrito."
+   },
+   {
+    "titulo": "¿Cómo pido presupuesto?",
+    "texto": "Llámanos o escríbenos por WhatsApp (puedes enviarnos fotos de tu tejado) y te respondemos lo antes posible."
    }
   ]
  },
@@ -168,8 +192,8 @@ window.TT_DEFAULTS = {
   "texto": "Cuéntanos tu caso y te asesoramos sin compromiso."
  },
  "ajustes": {
-  "web_titulo": "Tejados y Cubiertas Torres | Reparación y tejados nuevos",
-  "descripcion": "Reparación, limpieza y construcción de tejados y cubiertas. Eliminación de goteras. Presupuesto sin compromiso en toda la provincia.",
+  "web_titulo": "Reparación de tejados en {provincia} | Tejados y Cubiertas Torres",
+  "descripcion": "Reparación, limpieza y tejados nuevos en {provincia}. Eliminación de goteras. Presupuesto sin compromiso. Llama al 638 489 917.",
   "segundos": "8",
   "zoom": "si",
   "tema": "oscuro",
@@ -177,7 +201,8 @@ window.TT_DEFAULTS = {
   "prefijo": "34",
   "mensaje_whatsapp": "Hola, me gustaría pedir presupuesto para mi tejado.",
   "boton_whatsapp": "si",
-  "url": ""
+  "url": "https://cubiertastorres.com",
+  "provincia": ""
  },
  "secciones": {
   "servicios": true,
@@ -186,11 +211,12 @@ window.TT_DEFAULTS = {
   "trabajos": true,
   "numeros": true,
   "faq": true,
-  "cta": true
+  "cta": true,
+  "sobre": true
  },
  "footer": {
   "texto": "Especialistas en limpieza, reparación e instalación de tejados y cubiertas. Trabajo serio, materiales de calidad y garantía.",
-  "cif": "CIF B-00000000 (ejemplo)",
+  "cif": "",
   "facebook": "",
   "instagram": "",
   "legal": "© Tejados y Cubiertas Torres. Todos los derechos reservados.",

@@ -30,3 +30,6 @@ AJUSTES FINALES
 11. Entra en https://TU-DIRECCION/admin con tu correo y contraseña. Listo.
 
 Detalles, comprobaciones y preguntas frecuentes: README.md
+
+GOOGLE (posicionamiento)
+12. Lee SEO-GUIA.md y sigue la lista: provincia en el panel, Search Console, Google Business Profile.

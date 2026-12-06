@@ -12,19 +12,23 @@ Guía corta: `LEEME-PRIMERO.txt`.
 - **Seguridad**: reglas RLS de Supabase (solo el administrador puede cambiar datos) y cabeceras de seguridad.
 - Acceso oculto al panel: escudo invisible al final de la web (5 clics o 5 toques) o la dirección `/admin`.
 
+Posicionamiento en Google: lee **`SEO-GUIA.md`** (qué incluye ya la web y qué tienes que hacer tú: Search Console, Google Business Profile, provincia, etc.).
+
 ## Estructura
 
 ```
 index.html                       Web pública
 admin/index.html                 Panel de administración
 404.html                         Página de error
+legal/index.html                 Aviso legal, privacidad y cookies (enlazadas en el footer)
+.gitignore
 vercel.json                      Cabeceras, caché y tarea programada (robot)
 api/keepalive.js                 Robot anti-pausa (Vercel Cron)
 .github/workflows/keepalive.yml  Robot anti-pausa de respaldo (GitHub Actions)
 assets/css/styles.css
 assets/js/config.js              <-- AQUÍ pegas tus claves de Supabase
 assets/js/defaults.js            Contenido por defecto
-assets/js/site.js  admin.js      Código de la web y del panel
+assets/js/site.js  admin.js  legal.js   Código de la web, del panel y de las páginas legales
 assets/img/                      Logo (PNG transparente), fotos, favicon
 supabase/schema.sql              Tablas, reglas de seguridad, robot y fotos
 supabase/2-crear-administrador.sql   Da permisos de administrador a tu correo
@@ -57,9 +61,9 @@ La clave *anon* es pública por diseño. **Nunca** pegues la clave `service_role
 
 ## PASO 6 — Ajustes finales
 
-1. Supabase → **Authentication → URL Configuration**: *Site URL* = tu dirección (Vercel o dominio) y en *Redirect URLs* añade `https://TU-DOMINIO/admin/` (necesario para "He olvidado mi contraseña").
+1. Supabase → **Authentication → URL Configuration**: *Site URL* = tu dirección (Vercel o dominio) y en *Redirect URLs* añade `https://TU-DOMINIO/admin/` (necesario para "He olvidado mi contraseña"; la barra final `/` es importante).
 2. Dominio propio: Vercel → Settings → Domains.
-3. Vista previa en redes: en `index.html` cambia `content="assets/img/og-image.jpg"` por la dirección completa (p. ej. `https://tejadostorres.es/assets/img/og-image.jpg`).
+3. Vista previa en redes: en `index.html` cambia `content="assets/img/og-image.jpg"` por la dirección completa (p. ej. `https://cubiertastorres.com/assets/img/og-image.jpg`).
 4. En el panel → *Ajustes generales* rellena "Dirección web".
 
 ## PASO 7 — Robot anti-pausa (IMPORTANTE)
@@ -96,6 +100,7 @@ Solución definitiva: pasar el proyecto a un plan de pago (los proyectos de pago
 - [ ] La web carga y se ven las fotos y el logo.
 - [ ] `/admin` permite entrar con tu correo y contraseña.
 - [ ] Cambias un texto, guardas y se ve en la web.
+- [ ] Los enlaces legales del footer abren sus páginas y muestran tus datos reales (no los de ejemplo).
 - [ ] El robot (`/api/keepalive`, botón *Run* en Vercel) responde 200 y `keepalive.last_ping` se actualiza.
 - [ ] Sustituyes los datos de ejemplo: email, dirección, CIF y fotos de antes y después.
 
@@ -105,7 +110,7 @@ Títulos: **Barlow Condensed**. Texto: **Manrope**. Citas: **Playfair Display**.
 
 ## Datos de ejemplo que debes sustituir
 
-Email (`info@tejadostorres.es`), dirección, CIF, horario y las fotos de "antes y después". Todo se cambia desde el panel. Redacta también las páginas de aviso legal, privacidad y cookies (ahora solo son textos en el footer).
+Email (`tu email`), dirección, CIF, horario y las fotos de "antes y después". Todo se cambia desde el panel. **Páginas legales:** el footer enlaza a `/legal/` (aviso legal, privacidad y cookies). Se rellenan solas con tus datos de Contacto y Footer (nombre, CIF, dirección, email), pero son **textos orientativos**: haz que un asesor legal los revise antes de publicar. Si más adelante añades analítica, publicidad o formularios que guarden datos, habrá que actualizarlos (y pedir consentimiento de cookies si procede).
 
 ## Preguntas frecuentes
 

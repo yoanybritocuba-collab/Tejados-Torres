@@ -141,3 +141,26 @@ h1,h2,h3{font-family:var(--fh);font-weight:800;letter-spacing:.6px}
 .k{font-family:var(--fb);font-weight:800;letter-spacing:4px}.mq{font-size:24px}.nb{font-weight:800}
 .rw p,.tc .q,.rcard .q,.q{font-family:var(--fq)}
 @media(max-width:860px){.ov h1.ht{font-size:clamp(52px,15vw,100px)}.s h2{font-size:clamp(38px,10vw,56px)}}
+
+/* ===== Ajustes finales ===== */
+html{scroll-padding-top:84px}.hero{height:100vh;height:100svh}body:has(.md.on){overflow:hidden}
+.lgh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 5vw;background:#0b0b0c;border-bottom:3px solid var(--rd)}.lgh img{height:64px;display:block}
+.lgm{max-width:820px;margin:0 auto;padding:54px 5vw 90px}.lgm h1{font-size:clamp(40px,6vw,66px);margin-bottom:.3em}.lgm h2{font-size:28px;margin:1.6em 0 .4em}.lgm p,.lgm li{color:var(--mu);font-size:17px;line-height:1.75}.lgm ul{padding-left:1.2em}
+.lgn{display:flex;gap:18px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid var(--bd)}.lgn a{color:var(--rd);font-weight:700;text-decoration:none}.lgn a:hover{text-decoration:underline}
+footer .lg a{color:#cfc8c2}footer .lg a:hover{color:#ff2a31}
+
+/* footer en 3 columnas */
+footer .fg{grid-template-columns:1.5fr 1fr 1.3fr}
+@media(max-width:860px){footer .fg{grid-template-columns:1fr 1fr}footer .fg>div:first-child{grid-column:1/-1}}
+@media(max-width:520px){footer .fg{grid-template-columns:1fr}}
+/* ajustes finales */
+@media(min-width:861px){.pjs .c:nth-child(3){grid-column:span 2}}
+@media(max-width:860px){.ov{padding-left:4vw;padding-right:4vw}.ov h1.ht{font-size:clamp(44px,12vw,90px);letter-spacing:.5px}}
+
+/* SEO: sobre nosotros + imágenes de proyectos */
+.pj .pji{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.pj:before{z-index:1}.pj>div{z-index:2}
+.sbg{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:start}.sob p{font-size:18px;line-height:1.8;color:var(--mu);max-width:720px}
+.zc{background:var(--bg3);border:1px solid var(--bd);border-left:4px solid var(--rd);border-radius:6px;padding:26px}.zc h3{font-size:24px}.zn{display:flex;flex-wrap:wrap;gap:10px}.zn span{border:1px solid var(--bd);background:var(--bg);padding:7px 15px;border-radius:999px;font-weight:600;font-size:14px}
+@media(max-width:860px){.sbg{grid-template-columns:1fr;gap:30px}}
+
+footer .fh{color:#fff;font:600 21px var(--fh);letter-spacing:1px;text-transform:uppercase;margin:0 0 14px}

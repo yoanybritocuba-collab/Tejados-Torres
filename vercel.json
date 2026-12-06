@@ -1,6 +1,4 @@
 {
-  "cleanUrls": true,
-  "trailingSlash": false,
   "headers": [
     {
       "source": "/(.*)",
@@ -59,6 +57,29 @@
     {
       "path": "/api/keepalive",
       "schedule": "0 7 * * *"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.cubiertastorres.com"
+        }
+      ],
+      "destination": "https://cubiertastorres.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin/",
+      "permanent": false
+    },
+    {
+      "source": "/legal",
+      "destination": "/legal/",
+      "permanent": false
     }
   ]
 }
