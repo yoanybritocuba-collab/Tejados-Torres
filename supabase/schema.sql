@@ -41,7 +41,9 @@ create table if not exists public.keepalive (
   last_ping timestamptz not null default now(),
   pings bigint not null default 0
 );
-alter table public.keepalive enable row level security;   -- sin políticas: nadie la lee desde fuera
+alter table public.keepalive enable row level security;   -- los visitantes no pueden leerla
+drop policy if exists "keepalive_admin_read" on public.keepalive;
+create policy "keepalive_admin_read" on public.keepalive for select using (public.is_admin());   -- el panel muestra el último latido
 
 create or replace function public.keepalive_ping()
 returns json language plpgsql security definer set search_path = public as $$

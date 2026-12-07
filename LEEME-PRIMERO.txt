@@ -32,4 +32,5 @@ AJUSTES FINALES
 Detalles, comprobaciones y preguntas frecuentes: README.md
 
 GOOGLE (posicionamiento)
-12. Lee SEO-GUIA.md y sigue la lista: provincia en el panel, Search Console, Google Business Profile.
+12. Si actualizas una versión anterior: vuelve a ejecutar supabase/schema.sql (SQL Editor -> Run).
+13. Lee SEO-GUIA.md y sigue la lista: provincia en el panel, Search Console, Google Business Profile.

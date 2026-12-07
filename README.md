@@ -84,8 +84,16 @@ Los proyectos gratuitos de Supabase se pausan si en una semana tienen muy poca a
 2. Pestaña **Actions** → "Mantener Supabase activo" → **Run workflow** para probarlo (debe salir en verde).
    GitHub puede desactivar las tareas programadas de repositorios públicos sin actividad durante mucho tiempo; si pasa, vuelve a activarlas en la pestaña Actions.
 
-Para comprobar que funciona: Supabase → **Table Editor → keepalive**: la columna `last_ping` debe actualizarse cada día.
+Para comprobar que funciona: el **Dashboard del panel** muestra el último latido en verde si fue hace menos de 48 horas (también puedes verlo en Supabase → Table Editor → `keepalive`). Si actualizas desde una versión anterior, **vuelve a ejecutar `supabase/schema.sql` completo** para que el panel pueda leer ese dato.
 Solución definitiva: pasar el proyecto a un plan de pago (los proyectos de pago no se pausan).
+
+## Funciones del panel y de la web (resumen)
+
+- **Entrada con animación:** al abrir la web, el logo se forma como una cinta que entra por un lado, se queda visible unos segundos y sale por el otro. Solo ocurre al entrar (una vez por visita; no se repite al recargar). Se puede tocar la pantalla para saltarla. Se activa/desactiva y se ajustan los segundos en *Ajustes generales*. Se salta sola para Google y herramientas de medición.
+- **Acceso al panel:** campos de correo y contraseña siempre vacíos, con un ojo para mostrar u ocultar la contraseña.
+- **Cierre automático de sesión:** en *Seguridad y cuenta* eliges el **tiempo total de inactividad** (minutos) y los **segundos de cuenta atrás**. Al llegar a ese momento aparece una cuenta atrás gigante en rojo; mover el ratón o tocar la pantalla la cancela y reinicia el tiempo; si llega a 0 se cierra la sesión (los cambios sin guardar se pierden).
+- **Footer, área por área:** *Footer* en el panel tiene cinco áreas (marca y redes, columna Servicios, columna Contacto, datos de contacto y línea legal) con títulos y líneas que puedes mostrar u ocultar.
+- **Estado del robot:** el *Dashboard* muestra el último latido del robot anti-pausa y avisa si lleva días sin ejecutarse.
 
 ## Cómo se usa
 

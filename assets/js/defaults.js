@@ -202,7 +202,9 @@ window.TT_DEFAULTS = {
   "mensaje_whatsapp": "Hola, me gustaría pedir presupuesto para mi tejado.",
   "boton_whatsapp": "si",
   "url": "https://cubiertastorres.com",
-  "provincia": ""
+  "provincia": "",
+  "intro": "si",
+  "intro_segundos": "2"
  },
  "secciones": {
   "servicios": true,
@@ -222,6 +224,19 @@ window.TT_DEFAULTS = {
   "legal": "© Tejados y Cubiertas Torres. Todos los derechos reservados.",
   "aviso": "Aviso legal",
   "privacidad": "Política de privacidad",
-  "cookies": "Política de cookies"
+  "cookies": "Política de cookies",
+  "titulo_servicios": "Servicios",
+  "mostrar_servicios": true,
+  "titulo_contacto": "Contacto",
+  "mostrar_telefono": true,
+  "mostrar_whatsapp": true,
+  "texto_whatsapp": "WhatsApp",
+  "mostrar_email": true,
+  "mostrar_direccion": true,
+  "mostrar_horario": true
+ },
+ "seguridad": {
+  "sesion_minutos": "15",
+  "cuenta_atras": "30"
  }
 };

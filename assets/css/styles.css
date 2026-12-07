@@ -164,3 +164,23 @@ footer .fg{grid-template-columns:1.5fr 1fr 1.3fr}
 @media(max-width:860px){.sbg{grid-template-columns:1fr;gap:30px}}
 
 footer .fh{color:#fff;font:600 21px var(--fh);letter-spacing:1px;text-transform:uppercase;margin:0 0 14px}
+
+/* ===== Intro: línea, logo-cinta y revelado progresivo de la portada ===== */
+.splash.intro{display:grid;place-content:center;gap:0;background:transparent;isolation:isolate}
+.splash.intro:before{content:"";position:absolute;inset:0;background:#0b0b0c;z-index:0;clip-path:inset(0);animation:curtainReveal 1.15s cubic-bezier(.65,0,.35,1) var(--t) forwards;will-change:clip-path}
+.splash.intro i{position:absolute;z-index:2;left:50%;top:50%;display:block;width:min(560px,80vw);height:3px;margin:0;background:#ff2a31;box-shadow:0 0 18px #ff2a3180;transform-origin:center;animation:lineDraw .55s cubic-bezier(.2,.8,.2,1) forwards,lineFade .2s ease .58s forwards}
+.rib{position:relative;z-index:2;width:min(560px,80vw);aspect-ratio:900/527;display:flex;flex-direction:column}
+.rib span{flex:1;display:block;background-repeat:no-repeat;will-change:transform;animation:rbIn .8s cubic-bezier(.2,.8,.2,1) calc(.8s + var(--i)*.05s) backwards,rbOut .7s cubic-bezier(.7,0,.9,.3) calc(var(--t) + var(--i)*.05s) forwards}
+@keyframes lineDraw{from{transform:translate(-50%,-50%) scaleX(0)}to{transform:translate(-50%,-50%) scaleX(1)}}
+@keyframes lineFade{to{opacity:0;transform:translate(-50%,-50%) scaleX(.25)}}
+@keyframes curtainReveal{to{clip-path:inset(0 100% 0 0)}}
+@keyframes rbIn{from{transform:translateX(-120vw) skewX(24deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes rbOut{to{transform:translateX(120vw) skewX(-24deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.rib span,.splash.intro:before,.splash.intro i{animation:none}}
+/* ===== Panel: ojo de contraseña y cuenta atrás de cierre de sesión ===== */
+.pw{position:relative;display:block}.pw input{padding-right:48px}
+.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;border:0;color:#9a948c;width:40px;height:40px;cursor:pointer;display:grid;place-items:center;border-radius:6px}.eye:hover{color:#fff}.eye svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cdo{position:fixed;inset:0;z-index:300;background:#000000ee;display:grid;place-items:center;text-align:center;color:#fff;padding:20px}
+.cdb p{margin:0;font-size:clamp(16px,3.4vw,24px);color:#f4f1ee}.cdb p+.cdn+p{color:#a29b95;font-size:clamp(14px,2.8vw,18px);margin-top:10px}
+.cdn{font:800 min(58vw,440px)/1 var(--fh);color:#ff2a31;text-shadow:0 0 70px #ff2a31aa;animation:cdp 1s ease-in-out infinite}
+@keyframes cdp{50%{transform:scale(1.05)}}

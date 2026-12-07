@@ -27,8 +27,8 @@ $("#app").innerHTML=`<div class=pg id=pg></div><header class=nav><a class=logo h
 <section class=s id=faq><div class="w fq">${hd("FAQ",c.faq)}<div style="margin-top:30px">${c.faq.items.map(x=>`<details class=rv><summary>${E(x.titulo)}</summary><p>${E(x.texto)}</p></details>`).join("")}</div></div></section>
 <section class=cta><div class=w><h2>${E(c.cta.titulo)}</h2><p class=sub style="margin:auto">${E(c.cta.texto)}</p><div class=row><button class=btn id=h2>${E(c.hero.cta)}</button><a class="btn o" href="tel:+${pf}${E(b.tel)}">${E(b.telTxt)}</a></div></div></section>
 <footer><div class="w fg"><div><img class=lgi width=900 height=527 style="height:96px;margin-bottom:14px" src="${U(b.logo||LG)}" alt="${E(b.marca1)} ${E(b.marca2)}"><p>${E(f.texto)}</p><p>${H(f.facebook)?`<a href="${H(f.facebook)}" target=_blank rel=noopener>Facebook</a> `:""}${H(f.instagram)?`<a href="${H(f.instagram)}" target=_blank rel=noopener>Instagram</a>`:""}</p></div>
-<div><h3 class=fh>Servicios</h3>${c.servicios.items.map(x=>`<p><a href="#servicios">${E(x.titulo)}</a></p>`).join("")}</div>
-<div><h3 class=fh>Contacto</h3><p>📞 <a href="tel:+${pf}${E(b.tel)}">${E(b.telTxt)}</a></p><p>💬 <a href="${wa}" target=_blank rel=noopener>WhatsApp</a></p>${real(b.email)?`<p>✉️ <a href="mailto:${E(real(b.email))}">${E(real(b.email))}</a></p>`:""}${real(b.direccion)?`<p>📍 ${E(real(b.direccion))}</p>`:""}<p>🕗 ${E(b.horario)}</p></div>
+${f.mostrar_servicios===false?"":`<div><h3 class=fh>${E(f.titulo_servicios||"Servicios")}</h3>${c.servicios.items.map(x=>`<p><a href="#servicios">${E(x.titulo)}</a></p>`).join("")}</div>`}
+<div><h3 class=fh>${E(f.titulo_contacto||"Contacto")}</h3>${f.mostrar_telefono===false?"":`<p>📞 <a href="tel:+${pf}${E(b.tel)}">${E(b.telTxt)}</a></p>`}${f.mostrar_whatsapp===false?"":`<p>💬 <a href="${wa}" target=_blank rel=noopener>${E(f.texto_whatsapp||"WhatsApp")}</a></p>`}${f.mostrar_email!==false&&real(b.email)?`<p>✉️ <a href="mailto:${E(real(b.email))}">${E(real(b.email))}</a></p>`:""}${f.mostrar_direccion!==false&&real(b.direccion)?`<p>📍 ${E(real(b.direccion))}</p>`:""}${f.mostrar_horario===false?"":`<p>🕗 ${E(b.horario)}</p>`}</div>
 </div>
 <div class="w lg"><span>${E(f.legal)}${real(f.cif)?" · "+E(real(f.cif)):""}</span><span><a href="/legal/?d=aviso">${E(f.aviso)}</a> · <a href="/legal/?d=privacidad">${E(f.privacidad)}</a> · <a href="/legal/?d=cookies">${E(f.cookies)}</a></span></div><div class=sh><button id=shd tabindex=-1 aria-hidden=true><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/></svg></button></div></footer>
 ${A.boton_whatsapp=="no"?"":`<a class=wa href="${wa}?text=${encodeURIComponent(A.mensaje_whatsapp)}" target=_blank rel=noopener aria-label="WhatsApp">${WAI}</a>`}
@@ -78,11 +78,29 @@ const put=(id,obj)=>{let s=document.getElementById(id);if(!obj){s&&s.remove();re
 put("ld",o);
 put("ldfaq",c.secciones.faq!==false&&c.faq.items.length?{"@context":"https://schema.org","@type":"FAQPage",mainEntity:c.faq.items.map(x=>({"@type":"Question",name:x.titulo,acceptedAnswer:{"@type":"Answer",text:x.texto}}))}:null)}
 addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("md")?.classList.remove("on")});
-async function boot(){const sp=document.getElementById("splash");
+/* Animación de entrada: el logo se forma como una cinta que entra por la izquierda y sale por la derecha */
+function runIntro(sp,logo,hold){const N=10,step=.05,dIn=.8,dOut=.7,tOut=dIn+step*(N-1)+hold;
+sp.classList.add("intro");sp.style.setProperty("--t",tOut+"s");
+let L=String(logo||"");L=/^https:\/\/[^"'"'"'()\s]+$/.test(L)?L:"/assets/img/logo.png";
+const box=document.createElement("div");box.className="rib";
+for(let i=0;i<N;i++){const s=document.createElement("span");s.style.setProperty("--i",i);s.style.backgroundImage='url("'+L+'")';s.style.backgroundSize="100% "+(N*100)+"%";s.style.backgroundPosition="0 "+(i*100/(N-1))+"%";box.append(s)}
+sp.append(box);document.documentElement.style.overflow="hidden";
+let res,fin=false;const done=new Promise(r=>res=r);const end=()=>{if(fin)return;fin=true;document.documentElement.style.overflow="";res()};
+const tm=setTimeout(end,(tOut+dOut+step*(N-1)+.1)*1000);sp.addEventListener("click",()=>{clearTimeout(tm);end()},{once:true});return{done}}
+async function boot(){const sp=document.getElementById("splash"),app=document.getElementById("app");
+let cache={};try{cache=JSON.parse(localStorage.getItem("tt_cfg")||"{}")}catch(e){}
+let seen=false;try{seen=sessionStorage.getItem("tt_intro")==="1"}catch(e){}
+const robot=/googlebot|bingbot|\bbot\b|crawler|spider|lighthouse|pagespeed|gtmetrix/i.test(navigator.userAgent||"");
+const on=!!sp&&cache.intro!=="no"&&!seen&&!robot&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
+let intro=null;
+if(on){try{sessionStorage.setItem("tt_intro","1")}catch(e){}app.classList.add("hold");const lg=/^https:\/\//.test(cache.logo||"")?cache.logo:"/assets/img/logo.png";intro=runIntro(sp,lg,Math.max(0,Math.min(8,+cache.hold>=0&&cache.hold!==undefined&&cache.hold!==""?+cache.hold:2)))}
 if(CFG.SUPABASE_URL&&!/TU-PROYECTO/.test(CFG.SUPABASE_URL)&&window.supabase){try{sb=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});await Promise.race([loadContent(),new Promise(r=>setTimeout(r,2200))])}catch(e){}}
 C=tk(C);
 await new Promise(r=>{const i=new Image;i.onload=i.onerror=r;i.src=(C.hero.slides[0]||{}).img||"";setTimeout(r,1500)});
-site();seo();if(sp){sp.classList.add("off");setTimeout(()=>sp.remove(),800)}
+site();seo();
+try{localStorage.setItem("tt_cfg",JSON.stringify({logo:C.contacto.logo,intro:C.ajustes.intro,hold:C.ajustes.intro_segundos}))}catch(e){}
+if(intro)await intro.done;
+app.classList.remove("hold");if(sp){sp.classList.add("off");setTimeout(()=>sp.remove(),800)}
 if(location.hash&&location.hash.length>1)setTimeout(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView(),150)}
 boot();
 })();
