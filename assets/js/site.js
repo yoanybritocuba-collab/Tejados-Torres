@@ -78,26 +78,37 @@ const put=(id,obj)=>{let s=document.getElementById(id);if(!obj){s&&s.remove();re
 put("ld",o);
 put("ldfaq",c.secciones.faq!==false&&c.faq.items.length?{"@context":"https://schema.org","@type":"FAQPage",mainEntity:c.faq.items.map(x=>({"@type":"Question",name:x.titulo,acceptedAnswer:{"@type":"Answer",text:x.texto}}))}:null)}
 addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("md")?.classList.remove("on")});
-/* Animación de entrada: una cinta continua dibuja el tejado de izquierda a derecha */
+/* Cinta continua estilo serpiente: dibuja el tejado, forma el logo y vuelve por su recorrido */
 function runIntro(sp,logo,hold){
-sp.classList.add("intro");const old=sp.querySelector("i");if(old)old.remove();
-let L=String(logo||"");L=L.startsWith("https://")?L:"/assets/img/logo.png";
-const stage=document.createElement("div");stage.className="intro-stage";sp.append(stage);
-const img=document.createElement("img");img.src=L;img.alt="Logotipo Tejados y Cubiertas Torres";stage.append(img);
-const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("class","roof-ribbon");svg.setAttribute("viewBox",`0 0 ${innerWidth} ${innerHeight}`);svg.setAttribute("preserveAspectRatio","none");
-const scale=stage.clientWidth/900,ox=(innerWidth-stage.clientWidth)/2,oy=(innerHeight-stage.clientHeight)/2;
-const pt=(x,y)=>`${(ox+x*scale).toFixed(1)} ${(oy+y*scale).toFixed(1)}`;
-const paths=[
- {d:`M -35 -35 C 5 5 ${pt(15,100)} ${pt(55,205)} L ${pt(238,61)} L ${pt(315,100)}`,c:"white",delay:"0s"},
- {d:`M ${pt(315,100)} L ${pt(440,7)} L ${pt(700,205)}`,c:"red",delay:"1.15s"},
- {d:`M ${pt(700,205)} L ${pt(810,205)}`,c:"white",delay:"2.3s"}
-];
-for(const item of paths){const g=document.createElementNS("http://www.w3.org/2000/svg","g");const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",item.d);p.setAttribute("class",item.c);p.style.setProperty("--delay",item.delay);g.append(p);const shine=document.createElementNS("http://www.w3.org/2000/svg","path");shine.setAttribute("d",item.d);shine.setAttribute("class","shine");shine.style.setProperty("--delay",item.delay);g.append(shine);svg.append(g)}
-sp.append(svg);
-for(const p of svg.querySelectorAll("path")){const len=p.getTotalLength();p.style.setProperty("--len",len)}
-document.documentElement.style.overflow="hidden";
-let res,fin=false;const done=new Promise(r=>res=r);const end=()=>{if(fin)return;fin=true;document.documentElement.style.overflow="";res()};
-const total=5.8+Math.max(0,Math.min(8,Number(hold)||0));const tm=setTimeout(end,total*1000);sp.addEventListener("click",()=>{clearTimeout(tm);end()},{once:true});return{done}
+  sp.classList.add("intro");
+  sp.querySelector("i")?.remove();
+  const L=String(logo||"/assets/img/logo.png");
+  const stage=document.createElement("div");stage.className="intro-stage";
+  const img=document.createElement("img");img.className="intro-logo";img.src=L;img.alt="Logotipo Tejados y Cubiertas Torres";
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("class","intro-roof");svg.setAttribute("viewBox","0 0 900 240");svg.setAttribute("aria-hidden","true");
+  svg.innerHTML='<defs><linearGradient id="roofRibbonGradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fff"/><stop offset="39%" stop-color="#fff"/><stop offset="51%" stop-color="#ff252d"/><stop offset="72%" stop-color="#ff252d"/><stop offset="100%" stop-color="#fff"/></linearGradient></defs><path id="roofRibbonPath" d="M 34 210 L 239 62 L 350 132 L 440 10 L 622 119 L 640 82 L 866 215"/><circle class="ribbon-head" r="18" cx="0" cy="0"/>';
+  stage.append(img,svg);sp.append(stage);document.documentElement.style.overflow="hidden";
+  const path=svg.querySelector("#roofRibbonPath"),head=svg.querySelector(".ribbon-head"),length=path.getTotalLength();
+  head.style.offsetPath='path("M 34 210 L 239 62 L 350 132 L 440 10 L 622 119 L 640 82 L 866 215")';head.style.offsetAnchor="center";head.style.offsetRotate="auto";
+  path.style.strokeDasharray=String(length);path.style.strokeDashoffset=String(length);
+  const duration=4300,reverseDuration=3000,wait=Math.max(1200,Math.min(8000,(+hold||2)*1000));
+  let res,finished=false;const done=new Promise(r=>res=r);
+  const finish=()=>{if(finished)return;finished=true;document.documentElement.style.overflow="";res()};
+  const moveHead=(reverse=false)=>{
+    const a=path.animate([{strokeDashoffset:reverse?0:length},{strokeDashoffset:reverse?length:0}],{duration:reverse?reverseDuration:duration,easing:reverse?"cubic-bezier(.65,0,.8,.25)":"cubic-bezier(.2,.75,.2,1)",fill:"forwards"});
+    const headAnim=head.animate([{offsetDistance:reverse?"100%":"0%"},{offsetDistance:reverse?"0%":"100%"}],{duration:reverse?reverseDuration:duration,easing:"linear",fill:"forwards"});
+    return Promise.all([a.finished.catch(()=>{}),headAnim.finished.catch(()=>{})]);
+  };
+  (async()=>{
+    await moveHead(false);stage.classList.add("logo-ready");head.style.opacity="0";
+    await new Promise(r=>setTimeout(r,wait));head.style.opacity="1";
+    await moveHead(true);stage.classList.remove("logo-ready");
+    await new Promise(r=>setTimeout(r,220));finish();
+  })();
+  const timeout=setTimeout(finish,duration+wait+reverseDuration+2500);
+  sp.addEventListener("click",()=>{clearTimeout(timeout);finish()},{once:true});
+  return{done};
 }
 async function boot(){const sp=document.getElementById("splash"),app=document.getElementById("app");
 let cache={};try{cache=JSON.parse(localStorage.getItem("tt_cfg")||"{}")}catch(e){}
@@ -105,14 +116,14 @@ let seen=false;try{seen=sessionStorage.getItem("tt_intro")==="1"}catch(e){}
 const robot=/googlebot|bingbot|\bbot\b|crawler|spider|lighthouse|pagespeed|gtmetrix/i.test(navigator.userAgent||"");
 const on=!!sp&&cache.intro!=="no"&&!seen&&!robot&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
 let intro=null;
-if(on){try{sessionStorage.setItem("tt_intro","1")}catch(e){}app.classList.add("intro-wait");const lg=/^https:\/\//.test(cache.logo||"")?cache.logo:"/assets/img/logo.png";intro=runIntro(sp,lg,Math.max(0,Math.min(8,+cache.hold>=0&&cache.hold!==undefined&&cache.hold!==""?+cache.hold:2)))}
+if(on){try{sessionStorage.setItem("tt_intro","1")}catch(e){}app.classList.add("hold");const lg=/^https:\/\//.test(cache.logo||"")?cache.logo:"/assets/img/logo.png";intro=runIntro(sp,lg,Math.max(0,Math.min(8,+cache.hold>=0&&cache.hold!==undefined&&cache.hold!==""?+cache.hold:2)))}
 if(CFG.SUPABASE_URL&&!/TU-PROYECTO/.test(CFG.SUPABASE_URL)&&window.supabase){try{sb=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});await Promise.race([loadContent(),new Promise(r=>setTimeout(r,2200))])}catch(e){}}
 C=tk(C);
 await new Promise(r=>{const i=new Image;i.onload=i.onerror=r;i.src=(C.hero.slides[0]||{}).img||"";setTimeout(r,1500)});
 site();seo();
 try{localStorage.setItem("tt_cfg",JSON.stringify({logo:C.contacto.logo,intro:C.ajustes.intro,hold:C.ajustes.intro_segundos}))}catch(e){}
 if(intro)await intro.done;
-app.classList.remove("intro-wait");if(sp){sp.classList.add("off");setTimeout(()=>sp.remove(),800)}
+app.classList.remove("hold");if(sp){sp.classList.add("off");setTimeout(()=>sp.remove(),800)}
 if(location.hash&&location.hash.length>1)setTimeout(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView(),150)}
 boot();
 })();
