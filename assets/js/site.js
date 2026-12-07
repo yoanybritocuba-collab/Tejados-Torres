@@ -16,7 +16,7 @@ const hd=(k,o)=>`<div class="k rv">${k}</div><h2 class=rv>${E(o.titulo)}</h2><p 
 document.documentElement.dataset.theme=({oscuro:"dark",claro:"light"})[A.tema]||"";if(/^#[0-9a-f]{6}$/i.test(A.acento))document.documentElement.style.setProperty("--rd",A.acento);document.title=A.web_titulo;let dm=document.querySelector("meta[name=description]");if(!dm){dm=document.createElement("meta");dm.name="description";document.head.append(dm)}dm.content=A.descripcion;
 let ci=0;const LT=s=>String(s||"").split(" ").map(w=>`<span class=wd>${[...w].map(ch=>`<span class="ch ${ci%2?"r":"l"}" style="animation-delay:${(.2+ci++*.07).toFixed(2)}s">${E(ch)}</span>`).join("")}</span>`).join(" ");
 $("#app").innerHTML=`<div class=pg id=pg></div><header class=nav><a class=logo href="#"><img class=lgi width=900 height=527 src="${U(b.logo||LG)}" alt="${E(b.marca1)} ${E(b.marca2)}"></a><nav><a href="#servicios">Servicios</a><a href="#metodo">Método</a><a href="#proyectos">Proyectos</a><a href="#trabajos">Antes y después</a><a href="#faq">Dudas</a><a href="#" class=mc id=nc2>${E(b.boton)}</a><a class=mc href="tel:+${pf}${E(b.tel)}">Llamar ${E(b.telTxt)}</a></nav><button class=btn id=nc>${E(b.boton)}</button><button class=bg id=bg aria-label="Menú" aria-expanded=false><i></i><i></i><i></i></button></header>
-<section class="hero${A.zoom=="no"?" nz":""}" style="--sec:${Math.max(2,+A.segundos||8)}s">${sl.map((x,i)=>`<div class="sl${i?"":" on"}" aria-hidden=true style="background-image:url('${U(x.img)}')"></div>`).join("")}<div class=ov><div class=sign><i class=ln1></i><h1 class="ht" aria-label="${E(c.hero.titulo+" "+c.hero.resalte)}"><span class="hero-line hero-line-1">${E(String(c.hero.titulo||"Reparamos y cuidamos tu").trim().split(/\s+/).slice(0,-1).join(" "))}</span><span class="hero-line hero-line-2">${E(String(c.hero.titulo||"Reparamos y cuidamos tu").trim().split(/\s+/).slice(-1).join(" "))}</span><span class="hero-line hero-line-3 hl">${E(c.hero.resalte||"Tejado")}</span></h1><i class=ln1></i></div><div class=row><button class=btn id=h1>${E(c.hero.cta)}</button><a class="btn o" href="tel:+${pf}${E(b.tel)}">Llamar ahora</a></div></div><div class=dots>${sl.map((_,i)=>`<i data-i=${i} class="${i?"":"on"}"></i>`).join("")}</div></section>
+<section class="hero${A.zoom=="no"?" nz":""}" style="--sec:${Math.max(2,+A.segundos||8)}s">${sl.map((x,i)=>`<div class="sl${i?"":" on"}" aria-hidden=true style="background-image:url('${U(x.img)}')"></div>`).join("")}<div class=ov><div class=sign><i class=ln1></i><h1 class=ht aria-label="${E(c.hero.titulo+" "+c.hero.resalte)}"><span>${LT(c.hero.titulo)}</span><span class=hl>${LT(c.hero.resalte)}</span></h1><i class=ln1></i></div><div class=row><button class=btn id=h1>${E(c.hero.cta)}</button><a class="btn o" href="tel:+${pf}${E(b.tel)}">Llamar ahora</a></div></div><div class=dots>${sl.map((_,i)=>`<i data-i=${i} class="${i?"":"on"}"></i>`).join("")}</div></section>
 <div class=mq><div>${E(c.marquesina.texto).repeat(6)}</div></div>
 <section class=s id=servicios><div class=w>${hd("Servicios",c.servicios)}<div class=g>${c.servicios.items.map((x,i)=>`<div class="c rv"><div class=ic><svg viewBox="0 0 24 24">${IC[i%4]}</svg></div><h3>${E(x.titulo)}</h3><p>${E(x.texto)}</p></div>`).join("")}</div></div></section>
 <section class="s a sob" id=nosotros><div class=w><div class=sbg><div>${hd("Sobre nosotros",c.sobre)}<p class=rv>${E(c.sobre.texto)}</p><p class=rv>${E(c.sobre.texto2)}</p></div>${String(c.sobre.zonas||"").split(",").map(z=>z.trim()).filter(Boolean).length?`<div class="zc rv"><h3>Municipios donde trabajamos</h3><div class=zn>${String(c.sobre.zonas).split(",").map(z=>z.trim()).filter(Boolean).map(z=>`<span>${E(z)}</span>`).join("")}</div></div>`:""}</div></div></section>
@@ -78,18 +78,26 @@ const put=(id,obj)=>{let s=document.getElementById(id);if(!obj){s&&s.remove();re
 put("ld",o);
 put("ldfaq",c.secciones.faq!==false&&c.faq.items.length?{"@context":"https://schema.org","@type":"FAQPage",mainEntity:c.faq.items.map(x=>({"@type":"Question",name:x.titulo,acceptedAnswer:{"@type":"Answer",text:x.texto}}))}:null)}
 addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("md")?.classList.remove("on")});
-/* Intro: una cinta con la textura y los colores del logo revela el logo original. */
-function runIntro(sp,logo){
-  sp.classList.add("intro");
-  const L=String(logo||"/assets/img/logo.png");
-  const img=document.createElement("img");img.className="intro-logo";img.src=L;img.alt="";img.setAttribute("aria-hidden","true");
-  const ribbon=document.createElement("span");ribbon.className="intro-ribbon";ribbon.setAttribute("aria-hidden","true");ribbon.style.backgroundImage='url("'+L.replace(/["\\]/g,"\\$&")+'")';
-  sp.append(img,ribbon);
-  document.documentElement.style.overflow="hidden";
-  let res,finished=false;const done=new Promise(r=>res=r);
-  const finish=()=>{if(finished)return;finished=true;document.documentElement.style.overflow="";res()};
-  const timer=setTimeout(finish,6400);
-  return {done,finish:()=>{clearTimeout(timer);finish()}};
+/* Animación de entrada: una cinta continua dibuja el tejado de izquierda a derecha */
+function runIntro(sp,logo,hold){
+sp.classList.add("intro");const old=sp.querySelector("i");if(old)old.remove();
+let L=String(logo||"");L=L.startsWith("https://")?L:"/assets/img/logo.png";
+const stage=document.createElement("div");stage.className="intro-stage";sp.append(stage);
+const img=document.createElement("img");img.src=L;img.alt="Logotipo Tejados y Cubiertas Torres";stage.append(img);
+const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("class","roof-ribbon");svg.setAttribute("viewBox",`0 0 ${innerWidth} ${innerHeight}`);svg.setAttribute("preserveAspectRatio","none");
+const scale=stage.clientWidth/900,ox=(innerWidth-stage.clientWidth)/2,oy=(innerHeight-stage.clientHeight)/2;
+const pt=(x,y)=>`${(ox+x*scale).toFixed(1)} ${(oy+y*scale).toFixed(1)}`;
+const paths=[
+ {d:`M -35 -35 C 5 5 ${pt(15,100)} ${pt(55,205)} L ${pt(238,61)} L ${pt(315,100)}`,c:"white",delay:"0s"},
+ {d:`M ${pt(315,100)} L ${pt(440,7)} L ${pt(700,205)}`,c:"red",delay:"1.15s"},
+ {d:`M ${pt(700,205)} L ${pt(810,205)}`,c:"white",delay:"2.3s"}
+];
+for(const item of paths){const g=document.createElementNS("http://www.w3.org/2000/svg","g");const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",item.d);p.setAttribute("class",item.c);p.style.setProperty("--delay",item.delay);g.append(p);const shine=document.createElementNS("http://www.w3.org/2000/svg","path");shine.setAttribute("d",item.d);shine.setAttribute("class","shine");shine.style.setProperty("--delay",item.delay);g.append(shine);svg.append(g)}
+sp.append(svg);
+for(const p of svg.querySelectorAll("path")){const len=p.getTotalLength();p.style.setProperty("--len",len)}
+document.documentElement.style.overflow="hidden";
+let res,fin=false;const done=new Promise(r=>res=r);const end=()=>{if(fin)return;fin=true;document.documentElement.style.overflow="";res()};
+const total=5.8+Math.max(0,Math.min(8,Number(hold)||0));const tm=setTimeout(end,total*1000);sp.addEventListener("click",()=>{clearTimeout(tm);end()},{once:true});return{done}
 }
 async function boot(){const sp=document.getElementById("splash"),app=document.getElementById("app");
 let cache={};try{cache=JSON.parse(localStorage.getItem("tt_cfg")||"{}")}catch(e){}
@@ -97,15 +105,14 @@ let seen=false;try{seen=sessionStorage.getItem("tt_intro")==="1"}catch(e){}
 const robot=/googlebot|bingbot|\bbot\b|crawler|spider|lighthouse|pagespeed|gtmetrix/i.test(navigator.userAgent||"");
 const on=!!sp&&cache.intro!=="no"&&!seen&&!robot&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
 let intro=null;
-if(on){try{sessionStorage.setItem("tt_intro","1")}catch(e){}}
+if(on){try{sessionStorage.setItem("tt_intro","1")}catch(e){}app.classList.add("intro-wait");const lg=/^https:\/\//.test(cache.logo||"")?cache.logo:"/assets/img/logo.png";intro=runIntro(sp,lg,Math.max(0,Math.min(8,+cache.hold>=0&&cache.hold!==undefined&&cache.hold!==""?+cache.hold:2)))}
 if(CFG.SUPABASE_URL&&!/TU-PROYECTO/.test(CFG.SUPABASE_URL)&&window.supabase){try{sb=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});await Promise.race([loadContent(),new Promise(r=>setTimeout(r,2200))])}catch(e){}}
 C=tk(C);
 await new Promise(r=>{const i=new Image;i.onload=i.onerror=r;i.src=(C.hero.slides[0]||{}).img||"";setTimeout(r,1500)});
 site();seo();
 try{localStorage.setItem("tt_cfg",JSON.stringify({logo:C.contacto.logo,intro:C.ajustes.intro,hold:C.ajustes.intro_segundos}))}catch(e){}
-if(on&&sp){app.classList.add("intro-playing");intro=runIntro(sp,C.contacto.logo||"/assets/img/logo.png");await intro.done;}
-app.classList.remove("intro-playing");app.classList.add("hero-reveal");
-if(sp){sp.classList.add("off");setTimeout(()=>sp.remove(),800)}
+if(intro)await intro.done;
+app.classList.remove("intro-wait");if(sp){sp.classList.add("off");setTimeout(()=>sp.remove(),800)}
 if(location.hash&&location.hash.length>1)setTimeout(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView(),150)}
 boot();
 })();

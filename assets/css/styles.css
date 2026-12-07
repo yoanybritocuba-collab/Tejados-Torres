@@ -94,9 +94,9 @@ form{display:grid;gap:10px}input,select,textarea{font:inherit;padding:12px;borde
 /* barra de progreso */
 .pg{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#ff2a31,#ffb347);transform-origin:0 50%;transform:scaleX(0);z-index:70;pointer-events:none}
 /* pantalla de carga */
-.splash{position:fixed;inset:0;z-index:100;background:transparent;display:grid;place-content:center;justify-items:center;pointer-events:none;transition:opacity .7s,visibility .7s}
-.splash img{width:min(340px,70vw)}.splash>i{display:none}
-.splash.off{opacity:0;visibility:hidden}
+.splash{position:fixed;inset:0;z-index:100;background:transparent;display:grid;place-content:center;justify-items:center;gap:26px;transition:opacity .7s,visibility .7s;pointer-events:none}
+.splash img{width:min(340px,70vw);animation:pulse 1.6s ease-in-out infinite}.splash i{display:block;width:140px;height:3px;background:#ffffff22;overflow:hidden;position:relative}.splash i:after{content:"";position:absolute;inset:0;width:40%;background:#ff2a31;animation:ld 1.1s ease-in-out infinite}
+.splash.off{opacity:0;visibility:hidden}@keyframes pulse{50%{opacity:.6;transform:scale(.98)}}@keyframes ld{from{left:-40%}to{left:100%}}
 /* entrada de tarjetas de abajo hacia arriba */
 .rv{opacity:0;transform:translateY(70px) scale(.97);transition:opacity .9s ease var(--d,0s),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}.rv.in{opacity:1;transform:none}
 @media(hover:hover){.c:hover,.bw2:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-8px)}}
@@ -165,25 +165,20 @@ footer .fg{grid-template-columns:1.5fr 1fr 1.3fr}
 
 footer .fh{color:#fff;font:600 21px var(--fh);letter-spacing:1px;text-transform:uppercase;margin:0 0 14px}
 
-/* ===== Intro de marca: el fondo original de la web permanece visible ===== */
-.splash.intro{display:grid;place-content:center;gap:0;background:transparent;isolation:isolate}
-.intro-logo{position:relative;z-index:1;display:block;width:min(560px,78vw);height:auto;aspect-ratio:900/527;object-fit:contain;clip-path:inset(0 100% 0 0);animation:logoBuild 6.3s cubic-bezier(.65,0,.35,1) forwards;filter:drop-shadow(0 8px 18px #0005)}
-.intro-ribbon{position:absolute;z-index:2;left:0;top:50%;width:clamp(90px,10vw,150px);height:min(300px,42vw);transform:translate(-110%,-50%);background-repeat:no-repeat;background-size:min(560px,78vw) auto;background-position:center;filter:drop-shadow(0 0 12px #fff7);animation:ribbonJourney 6.3s cubic-bezier(.65,0,.35,1) forwards;will-change:transform}
-@keyframes logoBuild{0%{clip-path:inset(0 100% 0 0)}28%{clip-path:inset(0 0 0 0)}66%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
-@keyframes ribbonJourney{0%{left:0;transform:translate(-110%,-50%)}28%{left:100%;transform:translate(0,-50%)}66%{left:0;transform:translate(-110%,-50%)}100%{left:100%;transform:translate(0,-50%)}}
-#app.intro-playing .nav,#app.intro-playing .hero .ov,#app.intro-playing .hero .dots,#app.intro-playing .wa,#app.intro-playing .pg{visibility:hidden!important;opacity:0!important}
-#app.intro-playing .hero .sl{animation-play-state:running!important}
-#app .hero-line{display:block;opacity:0;will-change:transform,opacity}
-#app.hero-reveal .hero-line-1{animation:heroFromRight .9s cubic-bezier(.2,.8,.2,1) .15s forwards}
-#app.hero-reveal .hero-line-2{animation:heroFromLeft .9s cubic-bezier(.2,.8,.2,1) 1.45s forwards}
-#app.hero-reveal .hero-line-3{animation:heroFromRight .9s cubic-bezier(.2,.8,.2,1) 2.75s forwards}
-#app .hero .ov .row .btn{opacity:0;transform:translateY(55px)}
-#app.hero-reveal .hero .ov .row .btn:nth-child(1){animation:buttonRise .75s cubic-bezier(.2,.8,.2,1) 4.05s forwards}
-#app.hero-reveal .hero .ov .row .btn:nth-child(2){animation:buttonRise .75s cubic-bezier(.2,.8,.2,1) 4.75s forwards}
-@keyframes heroFromRight{from{opacity:0;transform:translateX(110vw)}to{opacity:1;transform:translateX(0)}}
-@keyframes heroFromLeft{from{opacity:0;transform:translateX(-110vw)}to{opacity:1;transform:translateX(0)}}
-@keyframes buttonRise{to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.intro-logo,.intro-ribbon{animation:none;clip-path:none;opacity:1}#app .hero-line,#app .hero .ov .row .btn{opacity:1;transform:none;animation:none}}
+/* ===== Animación: cinta que dibuja la silueta del tejado ===== */
+.splash.intro{display:grid;place-content:center;gap:0;background:transparent}
+.intro-stage{position:relative;width:min(560px,82vw);aspect-ratio:900/527;overflow:visible}
+.intro-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;animation:logoReveal .65s ease-out 3.55s forwards}
+.roof-ribbon{position:fixed;inset:0;width:100vw;height:100vh;overflow:visible;pointer-events:none}
+.roof-ribbon path{fill:none;stroke-width:22;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:drawRibbon 1.15s cubic-bezier(.55,.05,.25,1) var(--delay) forwards, ribbonLeave .55s ease-in 5.2s forwards;filter:drop-shadow(0 1px 2px #0005)}
+.roof-ribbon .white{stroke:#fff}.roof-ribbon .red{stroke:#ff2029}
+.roof-ribbon .shine{stroke:#ffffffa8;stroke-width:4;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:drawRibbon 1.15s cubic-bezier(.55,.05,.25,1) var(--delay) forwards,ribbonLeave .55s ease-in 5.2s forwards}
+@keyframes drawRibbon{to{stroke-dashoffset:0}}
+@keyframes ribbonLeave{to{opacity:0;transform:translateX(18vw)}}
+@keyframes logoReveal{to{opacity:1}}
+#app.intro-wait .nav,#app.intro-wait .hero .ov,#app.intro-wait .hero .dots{visibility:hidden}
+#app.intro-wait .hero .ch,#app.intro-wait .hero .ov .row .btn{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.roof-ribbon path,.roof-ribbon .shine,.intro-stage img{animation:none;opacity:1}}
 /* ===== Panel: ojo de contraseña y cuenta atrás de cierre de sesión ===== */
 .pw{position:relative;display:block}.pw input{padding-right:48px}
 .eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;border:0;color:#9a948c;width:40px;height:40px;cursor:pointer;display:grid;place-items:center;border-radius:6px}.eye:hover{color:#fff}.eye svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
